@@ -2,8 +2,7 @@
 """
 RLFAP Project Setup Script
 
-Quick setup verification and demonstration of the CSP solver.
-Run this after cloning the repository to ensure everything works.
+Setup verification for the CSP solver.
 """
 
 import os
@@ -96,8 +95,8 @@ def run_demo():
         return False
 
 def main():
-    print("🚀 RLFAP CSP Solver - Setup Verification")
-    print("=" * 50)
+    print("RLFAP CSP Solver - Setup Check")
+    print("=" * 35)
     
     checks = [
         check_dependencies(),
@@ -106,18 +105,15 @@ def main():
         run_demo()
     ]
     
-    print("\n" + "=" * 50)
+    print("\n" + "=" * 35)
     if all(checks):
-        print("🎉 Setup complete! Project is ready to use.")
-        print("\n📖 Quick start:")
+        print("Setup complete! Project is ready.")
+        print("\nQuick start:")
         print("   python demo.py          # Run demo")
-        print("   make demo               # Same as above")
-        print("   make test               # Test individual instance")
-        print("   make benchmark          # Full benchmark suite")
+        print("   python scripts/main.py  # Full benchmark")
         print("   make help               # Show all commands")
-        print("\n🌟 This project is ready for your resume!")
     else:
-        print("❌ Setup issues found. Please fix the problems above.")
+        print("Setup issues found. Please fix the problems above.")
         return 1
     
     return 0

@@ -1,6 +1,6 @@
-# Contributing to RLFAP CSP Solver
+# Contributing
 
-Thank you for your interest in contributing to the RLFAP CSP Solver project!
+Contributions are welcome. Here's how to get started:
 
 ## How to Contribute
 

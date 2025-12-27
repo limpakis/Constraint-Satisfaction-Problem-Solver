@@ -2,56 +2,44 @@
 
 ![Python](https://img.shields.io/badge/python-3.7+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Status](https://img.shields.io/badge/status-active-success.svg)
 
-A comprehensive implementation of advanced CSP (Constraint Satisfaction Problem) solving algorithms with applications to RLFAP (Radio Link Frequency Assignment Problem) and Airline Crew Pairing Scheduling.
+Implementation of CSP solving algorithms for the Radio Link Frequency Assignment Problem (RLFAP) and related optimization problems.
 
-## 🎯 Project Overview
+## About
 
-This project implements multiple state-of-the-art algorithms for solving Constraint Satisfaction Problems, including:
-- **Backtracking Search** with various heuristics
-- **Forward Checking (FC)** with weighted degree heuristic
-- **Maintaining Arc Consistency (MAC)**
-- **Conflict-Directed Backjumping (FC-CBJ)**
-- **Min-Conflicts Local Search**
-- **Dom/WDeg Heuristic** for variable ordering
+This project implements several algorithms for solving Constraint Satisfaction Problems:
+- Backtracking Search with various heuristics
+- Forward Checking (FC) with weighted degree heuristic
+- Maintaining Arc Consistency (MAC)
+- Conflict-Directed Backjumping (FC-CBJ)
+- Min-Conflicts Local Search
+- Dom/WDeg Heuristic for variable ordering
 
 ### Applications
 
-1. **Radio Link Frequency Assignment Problem (RLFAP)**
-   - Optimizes frequency assignment for radio links to minimize interference
-   - Handles binary constraints with distance requirements
-   - Benchmarked on standard RLFAP instances
+**Radio Link Frequency Assignment Problem (RLFAP)**
+- Assigns frequencies to radio links to minimize interference
+- Uses binary constraints with distance requirements
+- Tested on standard RLFAP benchmark instances
 
-2. **Airline Crew Pairing Scheduling**
-   - Solves the Set Cover optimization problem
-   - Minimizes crew pairing costs while covering all flights
-   - Uses intelligent backtracking with pruning
+**Airline Crew Pairing Scheduling**
+- Solves the Set Cover problem for crew scheduling
+- Minimizes costs while covering all flights
 
-## 🚀 Features
+## Features
 
-- **Multiple CSP Algorithms**: Comprehensive suite of exact and heuristic search methods
-- **Advanced Heuristics**: 
-  - MRV (Minimum Remaining Values)
-  - Dom/WDeg (Domain/Weighted Degree)
-  - LCV (Least Constraining Value)
-- **Constraint Propagation**: AC-3, Forward Checking, MAC
-- **Intelligent Backtracking**: Conflict-directed backjumping to avoid redundant search
-- **Performance Metrics**: Tracks execution time, assignments, and nodes visited
-- **Modular Design**: Easy to extend with new CSP problems
+- Multiple CSP solving algorithms (FC, MAC, CBJ, Min-Conflicts)
+- Heuristics: MRV, Dom/WDeg, LCV
+- Constraint propagation techniques
+- Performance tracking (time, assignments, nodes)
+- Modular design for adding new problems
 
-## � Quick Start
+## Quick Start
 
 ```bash
-# Clone the repository
 git clone https://github.com/yourusername/rlfap-csp-solver.git
 cd rlfap-csp-solver
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Verify setup and run demo
-python setup.py
 python demo.py
 ```
 
@@ -113,21 +101,12 @@ make demo     # Run quick demo
 make help     # Show all available commands
 ```
 
-## 💻 Usage
-
-### Quick Demo
-```bash
-python demo.py
-# or
-make demo
-```
-
-### Running RLFAP Solver
+## Usage
 
 ```bash
-python scripts/main.py
-# or
-make benchmark
+python demo.py                # Quick demo
+python scripts/main.py        # Run benchmarks
+python scripts/test_run.py    # Test individual instances
 ```
 
 This runs all CSP algorithms on RLFAP benchmark instances and displays:
@@ -148,19 +127,15 @@ python scripts/run_airline.py
 python scripts/test_run.py
 ```
 
-## 📊 Algorithms Implemented
+## Algorithms
 
-### 1. Forward Checking with Dom/WDeg
-Combines forward checking constraint propagation with the dom/wdeg variable ordering heuristic. The weighted degree is updated when domain wipeout occurs.
+**Forward Checking with Dom/WDeg** - Combines constraint propagation with weighted degree variable ordering.
 
-### 2. MAC (Maintaining Arc Consistency)
-Uses AC-3 algorithm to maintain arc consistency after each variable assignment, providing stronger constraint propagation than forward checking.
+**MAC (Maintaining Arc Consistency)** - Uses AC-3 algorithm for stronger constraint propagation.
 
-### 3. FC-CBJ (Conflict-Directed Backjumping)
-Enhances forward checking by maintaining conflict sets to intelligently backjump over irrelevant portions of the search space.
+**FC-CBJ (Conflict-Directed Backjumping)** - Intelligent backtracking using conflict sets.
 
-### 4. Min-Conflicts
-Local search algorithm that iteratively repairs conflicts by selecting values that minimize constraint violations.
+**Min-Conflicts** - Local search that repairs conflicts by minimizing constraint violations.
 
 ## 📈 Performance
 
@@ -248,29 +223,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+Contributions welcome. Please open an issue first for major changes.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+## Author
 
-## 👨‍💻 Author
+Sotirios Lympakis
 
-**Sotirios Lympakis**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+## License
 
-## 📄 License
+MIT License - see [LICENSE](LICENSE) file.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Acknowledgments
 
-## 🙏 Acknowledgments
-
-- RLFAP benchmark instances from CELAR (French Centre d'ÉLectronique de l'ARmement)
-- CSP framework inspired by AIMA (Artificial Intelligence: A Modern Approach)
-
----
-
-⭐ **If you found this project helpful, please give it a star!** ⭐
-
-*This project showcases advanced problem-solving skills, algorithmic thinking, and practical AI implementation suitable for demonstrating technical competency to potential employers.*
+- RLFAP benchmark instances from CELAR
+- CSP framework based on AIMA textbook

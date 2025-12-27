@@ -2,8 +2,7 @@
 """
 RLFAP Demo Script
 
-A quick demonstration of the CSP solver capabilities.
-This script runs a simple test to show the project working.
+Simple demonstration of the CSP solver.
 """
 
 import os
@@ -17,9 +16,9 @@ from rlfap import RLFAP
 from csp import backtracking_search, dom_wdeg, forward_checking_wdeg
 
 def demo():
-    """Run a quick demo of the RLFAP solver."""
-    print("🎯 RLFAP CSP Solver Demo")
-    print("=" * 50)
+    """Run a simple demo of the RLFAP solver."""
+    print("RLFAP CSP Solver Demo")
+    print("=" * 30)
     
     # Find a working small instance
     small_instances = [
@@ -34,8 +33,8 @@ def demo():
         ctr_file = f'data/ctr{instance_id}.txt'
         
         if all(os.path.exists(f) for f in [var_file, dom_file, ctr_file]):
-            print(f"\n📊 Testing {description}")
-            print("-" * 30)
+            print(f"\nTesting {description}")
+            print("-" * 20)
             
             try:
                 # Load problem
@@ -47,7 +46,7 @@ def demo():
                 print(f"Constraints: {sum(len(constraints) for constraints in problem.constraints_map.values()) // 2}")
                 
                 # Solve with FC
-                print(f"\n🔧 Solving with Forward Checking + Dom/WDeg...")
+                print(f"\nSolving with Forward Checking...")
                 start_time = time.time()
                 problem.nassigns = 0
                 
@@ -60,38 +59,31 @@ def demo():
                 duration = time.time() - start_time
                 
                 if solution:
-                    print(f"✅ SUCCESS!")
-                    print(f"⏱️  Time: {duration:.4f} seconds")
-                    print(f"📊 Assignments: {problem.nassigns}")
+                    print(f"SUCCESS!")
+                    print(f"Time: {duration:.4f} seconds")
+                    print(f"Assignments: {problem.nassigns}")
                     
                     if len(solution) <= 10:
-                        print(f"📋 Solution: {solution}")
+                        print(f"Solution: {solution}")
                     else:
                         sample_solution = dict(list(solution.items())[:5])
-                        print(f"📋 Sample solution (first 5): {sample_solution}")
-                        
-                    print(f"\n🎉 This demonstrates:")
-                    print(f"   • CSP problem modeling")
-                    print(f"   • Advanced search algorithms")
-                    print(f"   • Constraint propagation")
-                    print(f"   • Heuristic optimization")
+                        print(f"Sample solution: {sample_solution}")
                 else:
-                    print(f"❌ No solution found in {duration:.4f}s")
-                    print(f"📊 Assignments tried: {problem.nassigns}")
+                    print(f"No solution found in {duration:.4f}s")
+                    print(f"Assignments tried: {problem.nassigns}")
                 
                 return True
                 
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f"Error: {e}")
                 continue
                 
-    print("\n⚠️  No suitable instances found. Please check data/ directory.")
-    return False
+    print("\nNo suitable test instances found.")
 
 def show_project_structure():
-    """Display the organized project structure."""
-    print("\n📁 Project Structure:")
-    print("-" * 20)
+    """Display the project structure."""
+    print("\nProject Structure:")
+    print("-" * 18)
     print("rlfap/")
     print("├── README.md              # Comprehensive documentation")
     print("├── requirements.txt       # Python dependencies") 
@@ -116,9 +108,6 @@ if __name__ == "__main__":
     success = demo()
     
     if success:
-        print(f"\n🌟 Project is ready for your resume!")
-        print(f"   This demonstrates advanced AI/CS skills:")
-        print(f"   • Algorithm implementation")
-        print(f"   • Problem modeling") 
-        print(f"   • Software architecture")
-        print(f"   • Performance optimization")
+        print(f"\nProject is working correctly!")
+    else:
+        print(f"\nSome issues found.")
