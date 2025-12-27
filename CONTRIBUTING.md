@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are welcome. Here's how to get started:
+Contributions are welcome. Here's how to get started: 
 
 ## How to Contribute
 
